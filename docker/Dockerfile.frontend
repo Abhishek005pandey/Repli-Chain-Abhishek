@@ -1,20 +1,13 @@
-# ---------- Frontend Dockerfile ----------
-FROM node:18
-
+FROM node:18-alpine as build
 WORKDIR /app
-
-# Copy package.json and package-lock.json from frontend folder
 COPY ../frontend/package*.json ./
-
-# Install dependencies
 RUN npm install
-
-# Copy all frontend source code
-COPY ../frontend .
-
-# Build the React app
+COPY ../frontend ./
 RUN npm run build
 
-# Expose port and serve built app
+FROM node:18-alpine
+WORKDIR /app
+RUN npm install -g serve
+COPY --from=build /app/build ./build
 EXPOSE 3000
-CMD ["npx", "serve", "-s", "build", "-l", "3000"]
+CMD ["serve", "-s", "build", "-l", "3000"]
