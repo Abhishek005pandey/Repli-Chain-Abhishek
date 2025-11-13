@@ -24,7 +24,7 @@ app.use("/api/deployments", deploymentRoutes);
 
 // Status check route
 app.get("/api/status", (req, res) => {
-  res.json({ status: "Running ✅", version: "1.0.0" });
+  res.json({ status: "Running ✅", version: "1.1.0" });
 });
 
 // Start server
